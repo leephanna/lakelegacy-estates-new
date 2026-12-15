@@ -97,9 +97,9 @@ export default function PrivateSellPage() {
 
           <form onSubmit={onSubmit} className="mt-8 space-y-6">
             {/* Honeypot */}
-            <div className="hidden">
+            <div hidden>
               <label className="text-sm">Website</label>
-              <input value={website} onChange={(e) => setWebsite(e.target.value)} />
+              <input name="website" autoComplete="off" tabIndex={-1} value={website} onChange={(e) => setWebsite(e.target.value)} />
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -107,7 +107,7 @@ export default function PrivateSellPage() {
                 <label className="text-sm text-white/80">Full Name *</label>
                 <input
                   className="mt-2 w-full rounded-md border border-white/10 bg-neutral-950/60 px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-amber-400/70"
-                  placeholder="Your full name"
+                  required placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -116,7 +116,7 @@ export default function PrivateSellPage() {
                 <label className="text-sm text-white/80">Email *</label>
                 <input
                   className="mt-2 w-full rounded-md border border-white/10 bg-neutral-950/60 px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-amber-400/70"
-                  placeholder="you@email.com"
+                  type="email" required placeholder="you@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -128,7 +128,7 @@ export default function PrivateSellPage() {
                 <label className="text-sm text-white/80">Phone *</label>
                 <input
                   className="mt-2 w-full rounded-md border border-white/10 bg-neutral-950/60 px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-amber-400/70"
-                  placeholder="(###) ###-####"
+                  type="tel" required placeholder="(###) ###-####"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
