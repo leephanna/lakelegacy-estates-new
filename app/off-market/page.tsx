@@ -1,10 +1,13 @@
 'use client'
+import Link from 'next/link'
+import { useLead } from '../useLead';
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
 export default function OffMarketPage() {
+  const lead = useLead('off-market');
   const [status, setStatus] = useState<Status>('idle')
   const [statusMessage, setStatusMessage] = useState<string>('')
 
@@ -19,13 +22,6 @@ export default function OffMarketPage() {
     website: '', // honeypot
   })
 
-  const workerBase = useMemo(() => {
-    return (
-      process.env.NEXT_PUBLIC_WORKER_URL ||
-      'https://ai4u-concierge-mail.leehanna8.workers.dev'
-    )
-  }, [])
-
   const onChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -39,34 +35,9 @@ export default function OffMarketPage() {
     setStatusMessage('')
 
     try {
-      const payload = {
-        form_kind: 'off_market',
-        kind: 'off_market',
-        leadType: 'off_market',
-        source: 'off-market-page',
-        origin: typeof window !== 'undefined' ? window.location.origin : '',
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        lakes: form.lakes,
-        budget: form.budget,
-        timeline: form.timeline,
-        message: form.message,
-        website: form.website, // honeypot
-      }
-
-      const res = await fetch(`${workerBase}/lead`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-
-      if (!res.ok) throw new Error(`Submit failed: ${res.status}`)
-
+      await lead.submit(form)
       setStatus('success')
-      setStatusMessage(
-        "You're on the Off-Market Alerts list. Watch your email — we'll send private opportunities when they appear."
-      )
+      setStatusMessage('Your request was received.')
       setForm({
         name: '',
         email: '',
@@ -90,7 +61,7 @@ export default function OffMarketPage() {
       <h1>Off-Market Alerts</h1>
       <p className="lead">
         Some of the best lakefront opportunities never hit the public market.
-        Join our quiet list and we'll notify you when private/off-market homes
+        Join our quiet list and we’ll notify you when private/off-market homes
         match your criteria.
       </p>
 
@@ -191,21 +162,22 @@ export default function OffMarketPage() {
             />
           </div>
 
+          {lead.controls}
           <div className="actions">
             <button
               className="btn-primary"
               type="submit"
-              disabled={status === 'loading'}
+              disabled={!lead.ready || status === 'loading'}
             >
               {status === 'loading' ? 'Adding you…' : 'Get Off-Market Alerts'}
             </button>
-            <a
+            <Link
               className="btn-ghost"
               href="/"
               style={{ display: 'inline-block', padding: '12px 14px' }}
             >
               Back to Home
-            </a>
+            </Link>
           </div>
 
           {status !== 'idle' && (

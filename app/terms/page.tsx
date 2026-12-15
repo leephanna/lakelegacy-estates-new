@@ -57,7 +57,7 @@ export default function TermsPage() {
 
           <h2 style={{ marginTop: '32px' }}>Changes to Terms</h2>
           <p>
-            We reserve the right to modify these Terms at any time. We will notify you of any changes by posting the new Terms on this page and updating the "Last updated" date.
+            We reserve the right to modify these Terms at any time. We will notify you of any changes by posting the new Terms on this page and updating the “Last updated” date.
           </p>
 
           <h2 style={{ marginTop: '32px' }}>Contact Information</h2>

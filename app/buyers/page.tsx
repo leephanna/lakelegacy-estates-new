@@ -1,11 +1,13 @@
 'use client'
+import { useLead } from '../useLead';
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
 export default function BuyersPage() {
+  const lead = useLead('buyers');
   const [status, setStatus] = useState<Status>('idle')
   const [statusMessage, setStatusMessage] = useState<string>('')
 
@@ -16,13 +18,6 @@ export default function BuyersPage() {
     message: '',
     website: '', // honeypot
   })
-
-  const workerBase = useMemo(() => {
-    return (
-      process.env.NEXT_PUBLIC_WORKER_URL ||
-      'https://ai4u-concierge-mail.leehanna8.workers.dev'
-    )
-  }, [])
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -35,33 +30,9 @@ export default function BuyersPage() {
     setStatusMessage('')
 
     try {
-      const payload = {
-        form_kind: 'buyer',
-        kind: 'buyer',
-        leadType: 'buyer',
-        source: 'buyers-page',
-        origin: typeof window !== 'undefined' ? window.location.origin : '',
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        message: form.message,
-        website: form.website, // honeypot
-      }
-
-      const res = await fetch(`${workerBase}/lead`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-
-      if (!res.ok) {
-        throw new Error(`Lead submit failed: ${res.status}`)
-      }
-
+      await lead.submit(form)
       setStatus('success')
-      setStatusMessage(
-        'Request received — check your email for confirmation. Jamie will reach out within 24 hours.'
-      )
+      setStatusMessage('Your request was received.')
       setForm({ name: '', email: '', phone: '', message: '', website: '' })
     } catch (err) {
       setStatus('error')
@@ -83,7 +54,7 @@ export default function BuyersPage() {
           <div className="badge mb-3">FOR BUYERS</div>
           <h1>Find Your Dream Lake Home</h1>
           <p style={{ fontSize: '18px', maxWidth: '700px', margin: '0 auto 32px' }}>
-            Exclusive access to Minnesota and Wisconsin's finest lakefront properties, including off-market opportunities you won't find anywhere else.
+            Exclusive access to Minnesota and Wisconsin’s finest lakefront properties, including off-market opportunities you won’t find anywhere else.
           </p>
           <a href="#buyer-form">
             <button className="btn-primary" style={{ padding: '14px 32px' }}>
@@ -264,7 +235,7 @@ export default function BuyersPage() {
           <div className="text-center mb-5">
             <h2>Start Your Search Today</h2>
             <p className="lead" style={{ margin: '0 auto' }}>
-              Tell us what you're looking for and we'll match you with the perfect lakefront properties
+              Tell us what you’re looking for and we’ll match you with the perfect lakefront properties
             </p>
           </div>
 
@@ -309,8 +280,9 @@ export default function BuyersPage() {
                 />
               </div>
 
+              {lead.controls}
               <div className="actions">
-                <button className="btn-primary" type="submit" disabled={status === 'loading'} style={{ flex: 1 }}>
+                <button className="btn-primary" type="submit" disabled={!lead.ready || status === 'loading'} style={{ flex: 1 }}>
                   {status === 'loading' ? 'Sending…' : 'Send Request'}
                 </button>
                 <Link href="/">

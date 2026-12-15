@@ -1,11 +1,13 @@
 'use client'
+import { useLead } from '../useLead';
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
 export default function SellersPage() {
+  const lead = useLead('sellers');
   const [status, setStatus] = useState<Status>('idle')
   const [statusMessage, setStatusMessage] = useState<string>('')
 
@@ -16,13 +18,6 @@ export default function SellersPage() {
     message: '',
     website: '', // honeypot
   })
-
-  const workerBase = useMemo(() => {
-    return (
-      process.env.NEXT_PUBLIC_WORKER_URL ||
-      'https://ai4u-concierge-mail.leehanna8.workers.dev'
-    )
-  }, [])
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -35,33 +30,9 @@ export default function SellersPage() {
     setStatusMessage('')
 
     try {
-      const payload = {
-        form_kind: 'seller',
-        kind: 'seller',
-        leadType: 'seller',
-        source: 'sellers-page',
-        origin: typeof window !== 'undefined' ? window.location.origin : '',
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        message: form.message,
-        website: form.website, // honeypot
-      }
-
-      const res = await fetch(`${workerBase}/lead`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-
-      if (!res.ok) {
-        throw new Error(`Lead submit failed: ${res.status}`)
-      }
-
+      await lead.submit(form)
       setStatus('success')
-      setStatusMessage(
-        'Request received — check your email for confirmation. Jamie will reach out within 24 hours.'
-      )
+      setStatusMessage('Your request was received.')
       setForm({ name: '', email: '', phone: '', message: '', website: '' })
     } catch (err) {
       setStatus('error')
@@ -177,7 +148,7 @@ export default function SellersPage() {
               <div>
                 <h3>Strategic Preparation</h3>
                 <p className="text-muted">
-                  Professional photography, staging recommendations, and property presentation that highlights your home's best features.
+                  Professional photography, staging recommendations, and property presentation that highlights your home’s best features.
                 </p>
               </div>
             </div>
@@ -264,7 +235,7 @@ export default function SellersPage() {
           <div className="text-center mb-5">
             <h2>Request a Confidential Consultation</h2>
             <p className="lead" style={{ margin: '0 auto' }}>
-              Tell us about your property and we'll schedule a private consultation
+              Tell us about your property and we’ll schedule a private consultation
             </p>
           </div>
 
@@ -309,8 +280,9 @@ export default function SellersPage() {
                 />
               </div>
 
+              {lead.controls}
               <div className="actions">
-                <button className="btn-primary" type="submit" disabled={status === 'loading'} style={{ flex: 1 }}>
+                <button className="btn-primary" type="submit" disabled={!lead.ready || status === 'loading'} style={{ flex: 1 }}>
                   {status === 'loading' ? 'Sending…' : 'Request Consultation'}
                 </button>
                 <Link href="/">

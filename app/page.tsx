@@ -22,13 +22,13 @@ export default function HomePage() {
             Discreet Off-Market Access<br />for Discerning Buyers
           </h2>
           <p style={{ fontSize: '18px', marginBottom: '40px', color: 'rgba(255,255,255,0.9)' }}>
-            Exclusive winter homebuying guidance for Minnesota & Wisconsin's luxury market
+            Exclusive winter homebuying guidance for Minnesota & Wisconsin’s luxury market
           </p>
           <p style={{ fontSize: '16px', marginBottom: '32px', color: 'rgba(255,255,255,0.85)' }}>
             Coldwell Banker - Leonhardt Team
           </p>
           <p style={{ fontSize: '16px', marginBottom: '24px', color: 'rgba(255,255,255,0.9)', fontStyle: 'italic' }}>
-            We'll send you exclusive opportunities before they hit the public market.
+            We’ll send you exclusive opportunities before they hit the public market.
           </p>
           <div className="actions" style={{ justifyContent: 'center', marginBottom: '32px' }}>
             <Link href="/private-match">
@@ -58,7 +58,7 @@ export default function HomePage() {
               <div className="badge mb-3">Exclusive Resource</div>
               <h2>Winter Homebuying Guide</h2>
               <p className="lead">
-                Discover the insider strategies that Minnesota's most successful winter buyers use to secure exceptional properties at optimal prices.
+                Discover the insider strategies that Minnesota’s most successful winter buyers use to secure exceptional properties at optimal prices.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px' }}>
                 <li style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -197,7 +197,7 @@ export default function HomePage() {
             <div className="card">
               <h3>Off-Market Access Guide</h3>
               <p className="text-muted">
-                Unlock exclusive access to Minnesota's hidden lake properties before they hit public markets.
+                Unlock exclusive access to Minnesota’s hidden lake properties before they hit public markets.
               </p>
               <Link href="/guides">
                 <button className="btn-primary mt-3">Download Free Guide</button>
@@ -212,7 +212,7 @@ export default function HomePage() {
         <div className="container text-center">
           <h2>Partner With Jamie</h2>
           <p className="lead" style={{ margin: '0 auto 32px' }}>
-            Are you a real estate professional, lender, or service provider? Let's collaborate to serve Minnesota and Wisconsin homebuyers better.
+            Are you a real estate professional, lender, or service provider? Let’s collaborate to serve Minnesota and Wisconsin homebuyers better.
           </p>
           <Link href="/partners">
             <button className="btn-primary">Explore Partnership Opportunities</button>

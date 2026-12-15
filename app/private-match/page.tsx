@@ -1,4 +1,5 @@
 "use client";
+import { useLead } from '../useLead';
 
 import React, { useMemo, useState } from "react";
 
@@ -38,7 +39,7 @@ const PRIORITIES = [
 ];
 
 export default function PrivateMatchPage() {
-  const leadEndpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT || "";
+  const lead = useLead('private-match');
 
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -76,10 +77,6 @@ export default function PrivateMatchPage() {
     // Honeypot: bots fill hidden field
     if (form.website.trim()) return;
 
-    if (!leadEndpoint) {
-      setError("Lead endpoint is not configured. Please set NEXT_PUBLIC_LEAD_ENDPOINT in Vercel.");
-      return;
-    }
 
     if (!canSubmit) {
       setError("Please complete the required fields.");
@@ -88,35 +85,7 @@ export default function PrivateMatchPage() {
 
     setSubmitting(true);
     try {
-      const message =
-        `PRIVATE MATCH REQUEST\n\n` +
-        `Situation: ${form.situation}\n` +
-        `Timeline: ${form.timeline}\n` +
-        `Budget: ${form.budget}\n` +
-        `Lake Priorities: ${form.priorities.length ? form.priorities.join(", ") : "—"}\n\n` +
-        `Notes:\n${form.notes || "—"}`;
-
-      const payload = {
-        form_kind: "private_match",
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        message,
-        source: typeof window !== "undefined" ? window.location.href : "",
-        website: form.website, // honeypot
-      };
-
-      const res = await fetch(leadEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(text || `Request failed (${res.status})`);
-      }
-
+      await lead.submit(form);
       setSuccess(true);
     } catch (err: any) {
       setError(err?.message || "Something went wrong. Please try again.");
@@ -290,10 +259,11 @@ export default function PrivateMatchPage() {
                 </div>
               ) : null}
 
+              {lead.controls}
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={!lead.ready || submitting}
                   className="inline-flex items-center justify-center rounded-xl bg-[#b89a4f] px-6 py-3 font-semibold text-white shadow-sm hover:opacity-95 disabled:opacity-60"
                 >
                   {submitting ? "Submitting..." : "Get My Private Matches"}

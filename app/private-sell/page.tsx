@@ -1,11 +1,12 @@
 "use client";
+import { useLead } from '../useLead';
 
 import { useMemo, useState } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 export default function PrivateSellPage() {
-  const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
+  const lead = useLead('private-sell');
 
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
@@ -49,20 +50,6 @@ export default function PrivateSellPage() {
     e.preventDefault();
     setErrorMsg("");
 
-    // Honeypot: if filled, silently accept (bots)
-    if (website?.trim()) {
-      setStatus("success");
-      return;
-    }
-
-    if (!endpoint) {
-      setStatus("error");
-      setErrorMsg(
-        "Lead endpoint is not configured. Please set NEXT_PUBLIC_LEAD_ENDPOINT in Vercel and redeploy."
-      );
-      return;
-    }
-
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setStatus("error");
       setErrorMsg("Please complete Full Name, Email, and Phone.");
@@ -71,44 +58,9 @@ export default function PrivateSellPage() {
 
     setStatus("submitting");
 
-    const message =
-      [
-        "PRIVATE SELLER INTAKE",
-        "",
-        `Property Address: ${address || "(not provided)"}`,
-        `Property Type: ${propertyType}`,
-        `Timeline: ${timeline}`,
-        `Estimated Range: ${priceRange}`,
-        `Occupancy: ${occupancy}`,
-        `Privacy Preferences: ${privacyPrefs.length ? privacyPrefs.join(", ") : "(none selected)"}`,
-        "",
-        "Additional Notes:",
-        notes || "(none)",
-      ].join("\n");
-
-    const payload = {
-      form_kind: "private_sell",
-      name,
-      email,
-      phone,
-      message,
-      source:
-        typeof window !== "undefined" ? window.location.href : "https://lakelegacy-estates-new.vercel.app/private-sell",
-      website: "", // honeypot field
-    };
-
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const txt = await res.text().catch(() => "");
-        throw new Error(`Lead submit failed: ${res.status} ${res.statusText} ${txt}`.trim());
-      }
-
+      await lead.submit({ name, email, phone, address, propertyType, timeline, priceRange,
+        occupancy, privacyPrefs, notes, website });
       setStatus("success");
     } catch (err: any) {
       setStatus("error");
@@ -293,10 +245,11 @@ export default function PrivateSellPage() {
               </div>
             )}
 
+            {lead.controls}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="submit"
-                disabled={status === "submitting"}
+                disabled={!lead.ready || status === "submitting"}
                 className="inline-flex items-center justify-center rounded-md bg-amber-500 px-6 py-3 font-semibold text-neutral-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {status === "submitting" ? "Submitting..." : "Request Private Seller Strategy"}
@@ -322,20 +275,7 @@ export default function PrivateSellPage() {
             <li>• No public marketing unless you approve</li>
           </ul>
 
-          <div className="mt-8 rounded-xl border border-white/10 bg-neutral-950/40 p-5">
-            <div className="text-sm font-semibold">Backend status</div>
-            <div className="mt-2 text-sm text-white/70">
-              Lead endpoint:{" "}
-              <span className={endpoint ? "text-emerald-300" : "text-red-300"}>
-                {endpoint ? "Configured" : "Not configured"}
-              </span>
-            </div>
-            {!endpoint && (
-              <div className="mt-3 text-xs text-white/55">
-                Set <code className="text-white">NEXT_PUBLIC_LEAD_ENDPOINT</code> in Vercel and redeploy.
-              </div>
-            )}
-          </div>
+
         </div>
       </div>
     </div>

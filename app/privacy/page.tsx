@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <div style={{ lineHeight: '1.8' }}>
           <h2>Introduction</h2>
           <p>
-            Lake & Legacy Estates ("we," "our," or "us") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
+            Lake & Legacy Estates (“we,” “our,” or “us”) respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
           </p>
 
           <h2 style={{ marginTop: '32px' }}>Information We Collect</h2>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
 
           <h2 style={{ marginTop: '32px' }}>Changes to This Policy</h2>
           <p>
-            We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+            We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the “Last updated” date.
           </p>
 
           <h2 style={{ marginTop: '32px' }}>Contact Us</h2>

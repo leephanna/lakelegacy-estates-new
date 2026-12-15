@@ -10,7 +10,7 @@ export default function ThankYouPage() {
           Your request has been received. Jamie will review your information and reach out within 24 hours.
         </p>
         <p className="text-muted" style={{ marginBottom: '48px' }}>
-          Check your email for a confirmation message. If you don't see it, please check your spam folder.
+          Check your email for a confirmation message. If you don’t see it, please check your spam folder.
         </p>
         
         <div className="card" style={{ textAlign: 'left', marginBottom: '48px' }}>

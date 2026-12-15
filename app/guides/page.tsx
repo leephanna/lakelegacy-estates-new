@@ -27,7 +27,7 @@ export default function GuidesPage() {
               <div className="badge mb-3">FOR BUYERS</div>
               <h3>Winter Homebuying Guide</h3>
               <p className="text-muted">
-                Discover the insider strategies that Minnesota's most successful winter buyers use to secure exceptional properties at optimal prices.
+                Discover the insider strategies that Minnesota’s most successful winter buyers use to secure exceptional properties at optimal prices.
               </p>
               <ul style={{ marginTop: '16px', marginBottom: '24px', listStyle: 'none', padding: 0 }}>
                 <li style={{ marginBottom: '8px' }}>✓ Leverage 35% less competition</li>
@@ -61,7 +61,7 @@ export default function GuidesPage() {
               <div className="badge mb-3">FOR BUYERS</div>
               <h3>Off-Market Access Guide</h3>
               <p className="text-muted">
-                Unlock exclusive access to Minnesota's hidden lake properties before they hit public markets.
+                Unlock exclusive access to Minnesota’s hidden lake properties before they hit public markets.
               </p>
               <ul style={{ marginTop: '16px', marginBottom: '24px', listStyle: 'none', padding: 0 }}>
                 <li style={{ marginBottom: '8px' }}>✓ Off-market property sources</li>
