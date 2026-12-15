@@ -14,3 +14,7 @@
 .shell progress{width:100%;accent-color:#947029}
 .shell footer{background:transparent;color:#47555c;font-size:14px;padding:12px 0}
 .shell :focus-visible{outline:3px solid #bd8020;outline-offset:3px}
+body:has(.shell)>div:first-child,body:has(.shell)>footer{display:none}
+.shell :is(input,textarea,select){max-width:100%}
+.shell :is(h2,h3){color:#173848}
+.shell :is(button,a):hover{background:#29576e}
