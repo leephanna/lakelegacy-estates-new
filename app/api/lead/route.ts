@@ -33,6 +33,7 @@ type LeadPayload = {
 };
 
 export async function POST(req: NextRequest) {
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ok:false},{status:503});
   const origin = req.headers.get("origin");
   let body: Partial<LeadPayload> = {};
 
